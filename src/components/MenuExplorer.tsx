@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { Clock, Leaf, Plus, Search, SlidersHorizontal, X } from 'lucide-react';
 import { motion } from 'motion/react';
 import {
@@ -39,6 +40,20 @@ export function MenuExplorer({
   onCustomizeDish,
   onQuickAddDish,
 }: MenuExplorerProps) {
+  const [showAll, setShowAll] = useState(false);
+
+  const isFiltered =
+    activeCategory !== 'all' || searchQuery.trim().length > 0 || fastingOnly;
+
+  useEffect(() => {
+    setShowAll(false);
+  }, [activeCategory, searchQuery, fastingOnly, sortBy]);
+
+  const INITIAL_VISIBLE_COUNT = 12;
+  const visibleItems =
+    isFiltered || showAll ? items : items.slice(0, INITIAL_VISIBLE_COUNT);
+  const remainingCount = items.length - visibleItems.length;
+
   return (
     <section id="menu" className="pb-12">
       {/* Header + Search & Sort Controls */}
@@ -178,9 +193,10 @@ export function MenuExplorer({
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-          {items.map((dish) => {
-            const isSelected = dish.id === selectedDishId;
+        <>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            {visibleItems.map((dish) => {
+              const isSelected = dish.id === selectedDishId;
             return (
               <motion.article
                 key={dish.id}
@@ -256,9 +272,22 @@ export function MenuExplorer({
                   </div>
                 </div>
               </motion.article>
-            );
-          })}
-        </div>
+              );
+            })}
+          </div>
+
+          {remainingCount > 0 && (
+            <div className="mt-7 flex justify-center">
+              <button
+                type="button"
+                onClick={() => setShowAll(true)}
+                className="px-6 py-3 rounded-xl border border-[#112A22]/20 bg-white hover:bg-[#112A22] hover:text-white text-sm font-semibold text-[#112A22] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D6331F]"
+              >
+                Show All {items.length} Dishes ({remainingCount} more)
+              </button>
+            </div>
+          )}
+        </>
       )}
     </section>
   );

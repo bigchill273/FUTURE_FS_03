@@ -390,6 +390,7 @@ function OrderPanelContent({
                   <DishImage
                     imageKey={item.imageKey}
                     alt={item.name}
+                    variant="thumb"
                     className="w-14 h-14 rounded-lg object-cover shrink-0"
                   />
                   <div className="flex-1 min-w-0">

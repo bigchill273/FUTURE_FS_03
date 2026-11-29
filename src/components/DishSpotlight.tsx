@@ -146,6 +146,7 @@ export function DishSpotlight({
                 <DishImage
                   imageKey={selectedDish.imageKey}
                   alt={`${selectedDish.name} (${selectedDish.amharic})`}
+                  variant="feature"
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -341,6 +342,7 @@ export function DishSpotlight({
                   <DishImage
                     imageKey={rec.imageKey}
                     alt={rec.name}
+                    variant="thumb"
                     className="w-11 h-11 rounded-lg object-cover shrink-0"
                   />
                   <div className="min-w-0">

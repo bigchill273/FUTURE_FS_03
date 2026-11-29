@@ -83,6 +83,8 @@ export function HeroSection({ onExploreMenu }: HeroSectionProps) {
             <DishImage
               imageKey="hero"
               alt="Blaze Addis table spread with Ethiopian Lamb Tibs on teff injera, wood-fired mushroom pizza, and golden croissants"
+              variant="feature"
+              priority
               className="w-full h-full lg:absolute lg:inset-0 object-cover"
             />
             <div

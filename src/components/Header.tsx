@@ -62,10 +62,13 @@ export function Header({ cartCount, onOpenOrderDrawer }: HeaderProps) {
           ))}
         </nav>
 
-        {/* Zone 3: Desktop Primary Action / Mobile Install Trigger */}
-        <div className="flex items-center shrink-0">
+        {/* Zone 3: Desktop Primary Action / Install Trigger */}
+        <div className="flex items-center gap-2.5 shrink-0">
           <div className="md:hidden">
             <PWAInstallButton variant="compact" />
+          </div>
+          <div className="hidden md:block">
+            <PWAInstallButton variant="compact" onlyWhenInstallable />
           </div>
 
           <button

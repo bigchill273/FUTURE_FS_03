@@ -4,9 +4,13 @@ import { usePWAInstall } from '../hooks/usePWAInstall';
 
 interface PWAInstallButtonProps {
   variant?: 'compact' | 'card';
+  onlyWhenInstallable?: boolean;
 }
 
-export function PWAInstallButton({ variant = 'compact' }: PWAInstallButtonProps) {
+export function PWAInstallButton({
+  variant = 'compact',
+  onlyWhenInstallable = false,
+}: PWAInstallButtonProps) {
   const { isInstallable, isInstalled, isIOS, install } = usePWAInstall();
   const [showGuide, setShowGuide] = useState(false);
 
@@ -54,6 +58,12 @@ export function PWAInstallButton({ variant = 'compact' }: PWAInstallButtonProps)
       </button>
     );
   }
+
+  if (onlyWhenInstallable) {
+    return null;
+  }
+
+  const isInIframe = typeof window !== 'undefined' && window.self !== window.top;
 
   // iOS Safari (or browsers awaiting beforeinstallprompt) guided Add-to-Home-Screen flow
   return (
@@ -143,20 +153,30 @@ export function PWAInstallButton({ variant = 'compact' }: PWAInstallButtonProps)
               </ol>
             ) : (
               <ol className="mt-4 space-y-2.5 text-sm text-[#33423C]">
+                {isInIframe && (
+                  <li className="flex items-start gap-2.5">
+                    <span className="w-6 h-6 rounded-full bg-[#D6331F] text-white text-xs font-semibold flex items-center justify-center shrink-0 mt-0.5">
+                      1
+                    </span>
+                    <span>
+                      Open the app in its <strong>own browser tab</strong> (browsers block app installation inside preview frames).
+                    </span>
+                  </li>
+                )}
                 <li className="flex items-start gap-2.5">
                   <span className="w-6 h-6 rounded-full bg-[#112A22] text-white text-xs font-semibold flex items-center justify-center shrink-0 mt-0.5">
-                    1
+                    {isInIframe ? '2' : '1'}
                   </span>
                   <span>
-                    Open your browser menu (<strong>⋮</strong> in Chrome/Edge on Android or Desktop).
+                    Open your browser menu (<strong>⋮</strong> in Chrome/Edge on Android or Desktop) or tap the install icon in the address bar.
                   </span>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <span className="w-6 h-6 rounded-full bg-[#112A22] text-white text-xs font-semibold flex items-center justify-center shrink-0 mt-0.5">
-                    2
+                    {isInIframe ? '3' : '2'}
                   </span>
                   <span>
-                    Tap <strong>Install app</strong> or <strong>Add to Home screen</strong>.
+                    Select <strong>Install Blaze Addis</strong> (or <strong>Add to Home screen → Install</strong>).
                   </span>
                 </li>
               </ol>

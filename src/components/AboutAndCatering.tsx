@@ -26,6 +26,7 @@ export function AboutAndCatering() {
             <DishImage
               imageKey="bakery"
               alt="Freshly baked croissants, layered torta cakes, and butter cookies at Blaze Addis bakery"
+              variant="feature"
               className="w-full h-full lg:absolute lg:inset-0 object-cover"
             />
           </div>
