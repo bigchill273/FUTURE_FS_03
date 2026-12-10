@@ -1,8 +1,6 @@
 # Blaze Addis — Restaurant, Cafe & Bakery (`ብሌዝ አዲስ`)
 
-An installable, mobile-first Progressive Web App (PWA) and interactive ordering storefront for **Blaze Addis**, located at **24 Kebele, Megenagna** (near the New Adey Ababa Stadium), Addis Ababa, Ethiopia.
-
-Designed to showcase Blaze Addis's full kitchen under one roof—from daily 100% teff injera and traditional Habeshan platters to wood-fired pizzas, flame-seared burgers, and fresh morning patisserie—paired with live dish customization, offline menu caching, and an instant order workflow.
+Blaze Addis is a responsive restaurant web application built to enhance the digital dining experience. The platform features interactive menu browsing, dish customization, category filtering, search functionality, featured menu highlights, customer testimonials, and business information. Designed for a modern Ethiopian restaurant, café, and bakery, the application combines visually engaging food discovery with a streamlined ordering experience for customers.
 
 ---
 
